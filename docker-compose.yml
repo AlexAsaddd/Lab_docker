@@ -1,0 +1,16 @@
+services:
+  llm-game:
+    build: .
+    environment:
+      - TENSOR_PARALLEL_SIZE=2
+      - MAX_MODEL_LEN=32768
+      - NVIDIA_VISIBLE_DEVICES=all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    stdin_open: true
+    tty: true
